@@ -2,6 +2,10 @@
 
 Spoken practice interview for one role (ML intern behavioral). The agent asks out loud, waits for a silence gap, and either asks for one missing fact or moves on. After four questions you get a scorecard of facts hit and missed.
 
+**Live:** https://acquisitions-finals-importance-dame.trycloudflare.com/  
+**API docs:** https://acquisitions-finals-importance-dame.trycloudflare.com/docs  
+**Repo:** https://github.com/Kkkiiiirran/Probe-AI-Interviewer
+
 ## Done check
 
 ```bash
