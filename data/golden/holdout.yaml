@@ -1,0 +1,50 @@
+# Holdout split — 8 labeled answers. Do not open while tuning. Do not edit to raise a score.
+answers:
+  - answer_id: h01
+    question_id: latency
+    text: The document OCR pipeline p95 went from 4.2 s to 1.1 s after we moved resize off the critical path.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: h02
+    question_id: latency
+    text: Yes the ranking service got faster... actually I forgot the before and after numbers.
+    label: follow_up
+    missing_fact_id: latency.numbers
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: h03
+    question_id: debug
+    text: Nightly evals crashed. A missing column in the parquet dump was the cause. I added a schema check before load.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: h04
+    question_id: debug
+    text: Something broke in production and I looked at the logs.
+    label: follow_up
+    missing_fact_id: debug.root_cause
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: h05
+    question_id: conflict
+    text: We disagreed on hybrid search versus dense-only. I argued for hybrid because short policy ids need keywords. We shipped hybrid and nDCG@5 rose on the labeled set.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: h06
+    question_id: conflict
+    text: Yes there was a fight about the prompt... I don't recall how we resolved it.
+    label: follow_up
+    missing_fact_id: conflict.outcome
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: h07
+    question_id: learning
+    text: I learned webrtc VAD so silence gaps would end a turn cleanly. Barge-in on the smoke set went to zero.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
+  - answer_id: h08
+    question_id: learning
+    text: I learned a new eval library quickly.
+    label: follow_up
+    missing_fact_id: learning.tool
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]

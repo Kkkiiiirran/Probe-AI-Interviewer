@@ -1,0 +1,38 @@
+role: ML Engineering Intern (behavioral)
+questions:
+  - id: latency
+    prompt: Tell me about a time you made a system faster.
+    facts:
+      - id: latency.system
+        text: Which system or component was slow
+      - id: latency.metric
+        text: Which latency or throughput metric you measured
+      - id: latency.numbers
+        text: Before and after numbers for that metric
+  - id: debug
+    prompt: Tell me about a bug you tracked down.
+    facts:
+      - id: debug.symptom
+        text: What went wrong for the user or system
+      - id: debug.root_cause
+        text: The underlying cause you found
+      - id: debug.fix
+        text: What you changed to fix it
+  - id: conflict
+    prompt: Tell me about a disagreement on a technical decision.
+    facts:
+      - id: conflict.topic
+        text: What the decision was about
+      - id: conflict.stance
+        text: What you argued for and why
+      - id: conflict.outcome
+        text: How it was resolved and what shipped
+  - id: learning
+    prompt: Tell me about learning a tool or technique under time pressure.
+    facts:
+      - id: learning.tool
+        text: Which tool or technique you learned
+      - id: learning.why
+        text: Why you needed it for the task
+      - id: learning.result
+        text: What you shipped or measured after learning it

@@ -1,0 +1,17 @@
+---
+description: Eval guardrails for Probe
+globs:
+  - eval/**
+  - backend/app/services/decision.py
+  - backend/app/services/retrieval.py
+  - data/golden/**
+alwaysApply: true
+---
+
+# Probe eval rules
+
+- Never edit files under `data/golden/` to raise a score.
+- After any decision or retrieval change, run `python eval/run_eval.py --split dev` and paste the numbers.
+- A rise that comes from deleting or softening a hard case is a failure.
+- Prefer fixing one failure mode at a time. Open individual wrong ids, not only the average.
+- Do not print or commit `GROQ_API_KEY`.

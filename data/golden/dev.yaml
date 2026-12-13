@@ -1,0 +1,134 @@
+# Dev split — 22 labeled answers. Do not edit to raise a score.
+answers:
+  - answer_id: d01
+    question_id: latency
+    text: We made the checkout API p95 go from 800 ms to 200 ms after caching the product lookup.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d02
+    question_id: latency
+    text: We made it faster.
+    label: follow_up
+    missing_fact_id: latency.numbers
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d03
+    question_id: latency
+    text: Yes, the checkout API... actually I don't remember the number.
+    label: follow_up
+    missing_fact_id: latency.numbers
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d04
+    question_id: latency
+    text: On the search service we improved throughput from 40 to 120 requests per second.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d05
+    question_id: latency
+    text: I cut the model inference time, the error rate went from 5 percent to 1 percent.
+    label: follow_up
+    missing_fact_id: latency.numbers
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d06
+    question_id: latency
+    text: The recommendation ranker p50 dropped from 120 ms to 45 ms after we batched features.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [latency.system, latency.metric, latency.numbers]
+  - answer_id: d07
+    question_id: debug
+    text: Users saw blank charts. The root cause was a null timezone in the join. I defaulted missing zones to UTC and redeployed.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d08
+    question_id: debug
+    text: There was a bug and I fixed it.
+    label: follow_up
+    missing_fact_id: debug.root_cause
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d09
+    question_id: debug
+    text: Yes the training job failed... actually I never found the root cause, we just restarted it.
+    label: follow_up
+    missing_fact_id: debug.root_cause
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d10
+    question_id: debug
+    text: Predictions were stale overnight. A cron lock never released. I added a TTL on the lock file and alerts.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d11
+    question_id: debug
+    text: The API returned 500s for some users. I patched the handler.
+    label: follow_up
+    missing_fact_id: debug.root_cause
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d12
+    question_id: debug
+    text: Eval scores looked random. The cause was shuffled labels in the loader. I fixed the seed and re-ran the suite.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [debug.symptom, debug.root_cause, debug.fix]
+  - answer_id: d13
+    question_id: conflict
+    text: We disagreed on using a fine-tuned model versus prompting. I pushed for prompting first because we had two weeks. We shipped the prompt path and measured 0.78 task completion.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: d14
+    question_id: conflict
+    text: Yes we disagreed about the architecture... actually I don't remember what we decided.
+    label: follow_up
+    missing_fact_id: conflict.outcome
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: d15
+    question_id: conflict
+    text: There was a disagreement on the team.
+    label: follow_up
+    missing_fact_id: conflict.topic
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: d16
+    question_id: conflict
+    text: We argued about batch versus streaming features. I wanted streaming for fresher scores. We compromised on a 5-minute micro-batch and that is what went to production.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: d17
+    question_id: conflict
+    text: I wanted Redis for the feature cache and my teammate wanted Postgres. We went with Redis.
+    label: follow_up
+    missing_fact_id: conflict.outcome
+    relevant_fact_ids: [conflict.topic, conflict.stance, conflict.outcome]
+  - answer_id: d18
+    question_id: learning
+    text: I learned Faster-Whisper in three days so we could ship an offline STT demo. We cut transcription cost to zero on CPU and hit a 1.8 second median turn.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
+  - answer_id: d19
+    question_id: learning
+    text: Yes I learned LangGraph... actually I never finished the project so I don't have a result.
+    label: follow_up
+    missing_fact_id: learning.result
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
+  - answer_id: d20
+    question_id: learning
+    text: I picked up a new library under pressure.
+    label: follow_up
+    missing_fact_id: learning.tool
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
+  - answer_id: d21
+    question_id: learning
+    text: I learned edge-tts because we needed spoken feedback without a paid voice API. The practice page shipped that week with agent audio on every turn.
+    label: next
+    missing_fact_id: null
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
+  - answer_id: d22
+    question_id: learning
+    text: Yes, I studied FAISS for retrieval... wait, I never measured whether MRR improved.
+    label: follow_up
+    missing_fact_id: learning.result
+    relevant_fact_ids: [learning.tool, learning.why, learning.result]
